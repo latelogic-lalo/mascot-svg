@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Floating Mascot SVG</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #10121a;
+    }
+  </style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="400" height="400">
+  <defs>
+    <style>
+      .head { fill: #0f1115; }
+      .face { fill: #eeeeee; }
+      .eye-patch { fill: #0f1115; }
+      .eye { fill: none; stroke: #eeeeee; stroke-width: 6; stroke-linecap: round; }
+      .nose { fill: #0f1115; }
+      .mouth { fill: none; stroke: #0f1115; stroke-width: 7; stroke-linecap: round; }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-12px); }
+      }
+
+      @keyframes blink {
+        0%, 46%, 54%, 100% { stroke-width: 6; transform: scaleY(1); }
+        50% { stroke-width: 2; transform: scaleY(0.1); }
+      }
+
+      .mascot-group {
+        animation: float 10s ease-in-out infinite;
+        transform-origin: center;
+      }
+
+      .eye-wrapper {
+        animation: blink 5s ease-in-out infinite;
+        transform-origin: 50% 50%;
+        transform-box: fill-box;
+      }
+    </style>
+  </defs>
+
+  <rect width="500" height="500" fill="#e5e5e5" rx="40"/>
+
+  <g class="mascot-group">
+    <path class="head" d="M140 120 C 140 120, 200 70, 220 85 C 230 60, 260 45, 280 75 C 310 70, 360 120, 360 120 C 410 130, 430 180, 430 250 C 430 390, 390 430, 250 430 C 110 430, 70 390, 70 250 C 70 180, 90 130, 140 120 Z" />
+
+    <path class="face" d="M110 250 C 110 170, 180 160, 215 185 C 235 200, 265 200, 285 185 C 320 160, 390 170, 390 250 C 390 320, 370 385, 250 385 C 130 385, 110 320, 110 250 Z" />
+
+    <path class="eye-patch" d="M115 260 C 130 190, 195 190, 215 235 C 225 260, 195 295, 160 295 C 130 295, 110 280, 115 260 Z" />
+
+    <path class="eye-patch" d="M385 260 C 370 190, 305 190, 285 235 C 275 260, 305 295, 340 295 C 370 295, 390 280, 385 260 Z" />
+
+    <g class="eye-wrapper">
+      <path class="eye" d="M150 240 Q 170 215 190 240" />
+    </g>
+
+    <g class="eye-wrapper">
+      <path class="eye" d="M310 240 Q 330 215 350 240" />
+    </g>
+
+    <path class="nose" d="M235 260 Q 250 255 265 260 Q 270 270 250 285 Q 230 270 235 260 Z" />
+
+    <path class="mouth" d="M190 285 Q 250 325 310 285" />
+    <path class="mouth" d="M250 282 L 250 305" />
+  </g>
+</svg>
+
+</body>
+</html>
